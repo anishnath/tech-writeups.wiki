@@ -1,3 +1,4 @@
+Reference : [autofs](https://8gwifi.org/docs/autofs.jsp)
 # Auto-mounting an NFS share
 
 **autofs** is a program for automatically mounting directories on an as-needed basis. Auto-mounts are mounted only as they are accessed, and are unmounted after a period of inactivity. Because of this, automounting NFS/Samba shares conserves bandwidth and offers better overall performance compared to static mounts via fstab

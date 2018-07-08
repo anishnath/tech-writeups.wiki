@@ -159,3 +159,33 @@ or
 
 `[ansible@kube-master scripts]./deploy-node.sh`
 
+**Check if the cluster is in a Ready state:**
+
+```
+[ansible@kube-master ~]# kubectl get nodes
+NAME            STATUS    AGE
+kube-minion-1   Ready     1h
+kube-minion-2   Ready     1h
+[root@kube-master ~]# 
+```
+
+**Check if all the pods are running:**
+```
+[ansible@kube-master ~]# kubectl get pods --all-namespaces
+NAMESPACE     NAME                                   READY     STATUS    RESTARTS   AGE
+kube-system   elasticsearch-logging-v1-gzfnj         1/1       Running   0          1h
+kube-system   elasticsearch-logging-v1-w9gjd         1/1       Running   0          1h
+kube-system   fluentd-es-v1.20-4n77d                 1/1       Running   0          1h
+kube-system   fluentd-es-v1.20-bvcln                 1/1       Running   0          1h
+kube-system   heapster-v1.2.0-3740427991-m4nrr       4/4       Running   0          1h
+kube-system   kibana-logging-3645747194-0kf5s        1/1       Running   0          1h
+kube-system   kube-dns-v20-f27tg                     3/3       Running   0          1h
+kube-system   monitoring-influxdb-grafana-v3-bv79x   2/2       Running   0          1h
+```
+
+**Check the service IP address and ports the sample apps are running:**
+```
+[ansible@kube-master ~]# kubectl get svc
+NAME         CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+kubernetes   10.254.0.1   <none>        443/TCP   1h
+```

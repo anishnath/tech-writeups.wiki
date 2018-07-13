@@ -85,3 +85,18 @@ kubectl -n kube-system delete $(kubectl -n kube-system get pod -o name | grep da
 ```
 kubectl edit svc/kubernetes-dashboard -n kube-system
 ```
+
+Login URL 
+
+```
+http://localhost:8001/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy/#!/login
+```
+
+```
+ kubectl get secret -n kube-system | grep k8sadmin | cut -d " " -f1 | xargs -n 1 | xargs kubectl get secret  -o 'jsonpath={.data.token}' -n kube-system | base64 --decode
+```
+
+Generated Token 
+```
+eyJhbGciOiJSUzI1NiIsImtpZCI6IiJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJrdWJlLXN5c3RlbSIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VjcmV0Lm5hbWUiOiJrOHNhZG1pbi10b2tlbi1oczhncyIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50Lm5hbWUiOiJrOHNhZG1pbiIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6ImM1OGZiYzQ0LTg2NTYtMTFlOC04OWE5LWZhMTYzZWUzZmI0OSIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDprdWJlLXN5c3RlbTprOHNhZG1pbiJ9.Ymyhsv13Px63zLq7mPwtbaicLxIN9S3cNgX2OqArc6O7DKCJypV0W4vijmuHR-yHPdJD7EdaWFPLRw7DEJAMbo46NJ4cVNOCIjsV2aTG8eJAnjIIboxcNeOobCxFKTHUHGzPQs6FQNU7sLlJat4mMJItnzu7ShUQYEGuLsr84TvlIl3KlYZ0hwgOYEo-6u0sFwkU8fyoJu9cE9bV8KWVPb1V-3zE2OaRpZ5acsjFnzgL8gA1nwFSh2MeyBspYI3KlBUxBP13LDAk5pWfDTs6wqlFCmxuTCa3zwMJltVef4vgAcYtUPS5noe5Gz0FzGZziyTomiqDHcMkaZT9Ci7LtQ
+```
